@@ -70,6 +70,10 @@ git push github.nothing.tech v0.3.0
 
 也可在 Actions 页手动 `workflow_dispatch`，只产出构建产物，不发 Release。
 
+## 参与贡献
+
+欢迎提 Issue 和 PR，先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
