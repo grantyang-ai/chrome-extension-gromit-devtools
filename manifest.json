@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Gromit DevTools",
+  "version": "0.3.0",
+  "description": "前端开发工具：指定站点的多语言切换，以及用系统偏好模拟验证深/浅色模式。",
+  "permissions": ["storage", "activeTab", "debugger"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Gromit DevTools"
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/defaults.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

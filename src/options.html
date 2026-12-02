@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Gromit DevTools — 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>Gromit DevTools</h1>
+  <form id="form">
+    <section>
+      <h2>生效域名</h2>
+      <textarea id="domains" rows="5" spellcheck="false" placeholder="example.com&#10;*.example.org"></textarea>
+      <p class="hint">每行一个域名（也可直接粘贴完整 URL）；匹配该域名及其子域名。留空则所有站点都不显示控件。</p>
+    </section>
+
+    <section>
+      <h2>语言列表</h2>
+      <textarea id="languages" rows="5" spellcheck="false" placeholder="zh-CN:简体中文&#10;en:English"></textarea>
+      <p class="hint">每行一个，格式 code:名称，名称可省略（如 en、zh:繁體中文）。code 会原样写进 URL/Cookie；nothing-account 只认裸码，写 zh-CN 会被前端回退成 en。</p>
+    </section>
+
+    <section>
+      <h2>语言设置方式</h2>
+      <div class="row">
+        <label for="param">参数名 / Cookie 名</label>
+        <input id="param" type="text" spellcheck="false" placeholder="lang">
+      </div>
+      <div class="row">
+        <label for="method">方式</label>
+        <select id="method">
+          <option value="query">URL 查询参数（?lang=en）</option>
+          <option value="cookie">Cookie（lang=en）</option>
+        </select>
+      </div>
+      <p class="hint">选择后会将参数写入当前页面 URL 并刷新，便于后端或前端读取；默认方式为 URL 参数。</p>
+    </section>
+
+    <section>
+      <h2>深色模式</h2>
+      <p class="hint">无需配置。页面控件按 系统 → 浅色 → 深色 循环，通过 CDP 模拟系统的 <code>prefers-color-scheme</code>，
+        页面自身的 <code>matchMedia</code> 与 <code>@media (prefers-color-scheme)</code> 会按真实流程响应，不修改任何样式。</p>
+      <p class="hint">模拟期间标签页顶部会出现「已开始调试此浏览器」提示条，切回「系统」即断开；若该页已打开 DevTools，扩展无法接管，控件会短暂显示「失效」。</p>
+      <p class="hint">仅对跟随系统偏好的页面有效（如 nothing-live 的 v2 页面）。旧版页面主题来自 <code>?theme</code>/sessionStorage，不受影响。</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="preset">填入 nothing-account / nothing-live 预设</button>
+      <button type="submit">保存</button>
+      <span id="status" role="status"></span>
+    </div>
+  </form>
+</main>
+<script src="defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
