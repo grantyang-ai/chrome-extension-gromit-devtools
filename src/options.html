@@ -35,6 +35,11 @@
         </select>
       </div>
       <p class="hint">选择后会将参数写入当前页面 URL 并刷新，便于后端或前端读取；默认方式为 URL 参数。</p>
+      <div class="row">
+        <label for="storageKey">localStorage 键</label>
+        <input id="storageKey" type="text" spellcheck="false" placeholder="language">
+      </div>
+      <p class="hint">部分站点会把语言参数持久化到 localStorage。填上对应的键后，切回「默认」会一并清除，否则页面仍沿用上次的语言。留空则不清除。</p>
     </section>
 
     <section>

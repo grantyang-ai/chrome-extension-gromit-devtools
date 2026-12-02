@@ -18,6 +18,7 @@
       .join('\n');
     $('param').value = stored.param || DEFAULTS.param;
     $('method').value = stored.method === 'cookie' ? 'cookie' : 'query';
+    $('storageKey').value = stored.storageKey == null ? DEFAULTS.storageKey : stored.storageKey;
   }
 
   function applyPreset() {
@@ -58,7 +59,8 @@
       domains: parseDomains($('domains').value),
       languages: languages.length ? languages : DEFAULTS.languages,
       param: $('param').value.trim() || DEFAULTS.param,
-      method: $('method').value
+      method: $('method').value,
+      storageKey: $('storageKey').value.trim()
     });
     const status = $('status');
     status.textContent = '已保存';

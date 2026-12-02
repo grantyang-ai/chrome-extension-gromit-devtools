@@ -36,7 +36,8 @@
       domains: Array.isArray(raw.domains) ? raw.domains.filter(Boolean) : [],
       languages: languages.length ? languages : DEFAULTS.languages,
       param: String(raw.param || DEFAULTS.param).trim() || DEFAULTS.param,
-      method: raw.method === 'cookie' ? 'cookie' : 'query'
+      method: raw.method === 'cookie' ? 'cookie' : 'query',
+      storageKey: String(raw.storageKey == null ? DEFAULTS.storageKey : raw.storageKey).trim()
     };
   }
 
@@ -87,7 +88,21 @@
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
+  /**
+   * 清除站点前端持久化的语言。站点会把 URL 里的语言参数存进 localStorage，
+   * 只删参数无法真正回到默认，必须同时清掉这个键。
+   */
+  function clearPersistedLang() {
+    if (!config.storageKey) return;
+    try {
+      localStorage.removeItem(config.storageKey);
+    } catch (e) {
+      /* 无法访问存储（如被站点策略禁用），忽略 */
+    }
+  }
+
   function setLang(code) {
+    if (!code) clearPersistedLang();
     if (config.method === 'cookie') {
       if (code) {
         document.cookie =

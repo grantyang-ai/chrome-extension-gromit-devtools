@@ -14,7 +14,10 @@ var GDT_DEFAULTS = {
     { code: 'zh', label: '繁體中文' }
   ],
   param: 'lang',
-  method: 'query'
+  method: 'query',
+  // 站点前端会把 ?lang= 持久化到 localStorage；切回「默认」时需一并清除，
+  // 否则 URL 参数已删、页面仍沿用上次的语言。
+  storageKey: 'language'
 };
 
 function gdtNormalizeDomain(value) {
